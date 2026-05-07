@@ -2,26 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #F5F1EA;
+    --foreground: #1F1F1F;
   }
-}
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink;
+  }
+
+  /* Remove default focus ring, add custom orange ring */
+  :focus-visible {
+    outline: 2px solid #E8602C;
+    outline-offset: 2px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Section vertical spacing */
+  .section-padding {
+    @apply py-24 md:py-[96px];
+  }
+
+  /* Orange rule divider */
+  .orange-rule {
+    @apply block w-16 h-0.5 bg-orange mb-8;
+  }
+
+  /* Mono label */
+  .mono-label {
+    @apply font-mono text-xs tracking-widest uppercase;
+  }
+
+  /* Scroll snap helpers */
+  .snap-container {
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    height: 100vh;
+  }
+  .snap-panel {
+    scroll-snap-align: start;
+  }
+}
+
+/* Reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
